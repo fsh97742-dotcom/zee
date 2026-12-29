@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>80-Day Capital Tracker | 150,000 LKR</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background:
+        linear-gradient(rgba(7,89,133,0.78), rgba(7,89,133,0.78)),
+        url("office-handshake.svg") center / cover fixed no-repeat;
+      color: #000000;
+      margin: 0;
+      padding: 24px;
+      text-align: center;
+      min-height: 100vh;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    .company-logo {
+      width: 96px;
+      height: 96px;
+      display: block;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 4px 10px rgba(220, 20, 60, 0.35));
+    }
+    .card {
+      background: rgba(14,116,144,0.78);
+      border: 1px solid rgba(125,211,252,0.55);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.12);
+      backdrop-filter: blur(8px);
+    }
+    h1 { margin: 4px 0 8px; letter-spacing: 0.02em; }
+    h3 { color: #000000; }
+    .timer {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #000000;
+      margin: 10px 0;
+    }
+    .milestone-timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+      gap: 4px;
+      margin: 22px 0 8px;
+    }
+    .milestone-timeline::before {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      top: 10px;
+      height: 4px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+    .timeline-progress {
+      position: absolute;
+      left: 10%;
+      top: 10px;
+      height: 4px;
+      width: 0;
+      background: #dc143c;
+      z-index: 1;
+      transition: width 0.5s ease;
+    }
+    .milestone {
+      position: relative;
+      z-index: 2;
+      color: #000000;
+      font-size: 0.72rem;
+    }
+    .milestone-dot {
+      width: 18px;
+      height: 18px;
+      margin: 3px auto 7px;
+      border: 3px solid #e2e8f0;
+      border-radius: 50%;
+      background: rgba(7,89,133,0.72);
+      box-sizing: border-box;
+    }
+    .milestone.complete .milestone-dot {
+      background: #dc143c;
+      border-color: #dc143c;
+    }
+    .milestone.current { color: #000000; font-weight: 700; }
+    .progress-bg {
+      background: #334155;
+      border-radius: 999px;
+      height: 22px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #dc143c, #22c55e);
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+    .partners {
+      overflow-x: auto;
+      text-align: left;
+    }
+    .partner-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(7,89,133,0.72);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .partner-table th,
+    .partner-table td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .partner-table th {
+      color: #000000;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #f1f5f9;
+    }
+    .partner-table tr:last-child td { border-bottom: none; }
+    .partner.done td:first-child { border-left: 4px solid #22c55e; }
+    .partner td:first-child { border-left: 4px solid #38bdf8; }
+    .small { color: #000000; font-size: 0.9rem; }
+    .partner-role {
+      display: block;
+      color: #000000;
+      font-size: 0.82rem;
+      margin: 5px 0;
+      font-weight: 600;
+    }
+    .partner-responsibilities {
+      display: block;
+      color: #000000;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+    .handbook-list {
+      display: grid;
+      gap: 10px;
+      text-align: left;
+    }
+    .handbook-item {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      background: rgba(7,89,133,0.72);
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .handbook-item input {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      accent-color: #22c55e;
+    }
+    .handbook-item strong { display: block; }
+    .handbook-item span {
+      color: #000000;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    .tamil {
+      display: block;
+      color: #000000;
+      font-size: 0.82rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      .card { padding: 14px; }
+      .partner-table,
+      .partner-table tbody,
+      .partner-table tr,
+      .partner-table td {
+        display: block;
+        width: 100%;
+      }
+      .partner-table thead { display: none; }
+      .partner-table tr {
+        margin-bottom: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+      }
+      .partner-table td {
+        border: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 10px 12px;
+      }
+      .partner-table td:last-child { border-bottom: none; }
+      .partner.done td:first-child,
+      .partner td:first-child { border-left: 4px solid #38bdf8; }
+      .partner.done td:first-child { border-left-color: #22c55e; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img class="company-logo" src="trust-gems-logo.svg" alt="Trust Gems ruby logo">
+    <h1>Trust Gems Company (PVT) (LTD)</h1>
+    <p class="small">Capital Build-Up Tracker</p>
+    <p class="small">Target: LKR 150,000 | 6 Partners (LKR 25,000 each)</p>
+
+    <div class="card">
+      <div>Time Remaining (80-Day Deadline)</div>
+      <div id="countdown" class="timer">Loading...</div>
+      <div class="milestone-timeline" id="milestone-timeline">
+        <div class="timeline-progress" id="timeline-progress"></div>
+        <div class="milestone"><div class="milestone-dot"></div>Day 1</div>
+        <div class="milestone"><div class="milestone-dot"></div>Day 20</div>
+        <div class="milestone"><div class="milestone-dot"></div>Day 40</div>
+        <div class="milestone"><div class="milestone-dot"></div>Day 60</div>
+        <div class="milestone"><div class="milestone-dot"></div>Day 80</div>
+      </div>
+      <div id="deadline-text" class="small"></div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; font-weight:bold;">
+        <span id="total-raised">LKR 0</span>
+        <span>Goal: LKR 150,000</span>
+      </div>
+      <div class="progress-bg">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+      <div id="percent-text" class="small">0% Complete</div>
+    </div>
+
+    <div class="card">
+      <h3>Partners (LKR 25,000 each)</h3>
+      <div id="partner-list" class="partners"></div>
+    </div>
+
+    <div class="card">
+      <h3>Partner Handbook &amp; Onboarding / கூட்டாளர் கையேடு &amp; சேர்க்கை</h3>
+      <p class="small">Documents and records to provide to every partner.</p>
+      <p class="tamil">ஒவ்வொரு கூட்டாளருக்கும் வழங்க வேண்டிய ஆவணங்கள் மற்றும் பதிவுகள்.</p>
+      <div class="handbook-list">
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Company profile</strong><span>Business address, registration details, contact information, and service overview.</span><span class="tamil">வணிக முகவரி, பதிவு விவரங்கள், தொடர்பு தகவல்கள் மற்றும் சேவை அறிமுகம்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Partner agreement and ownership details</strong><span>Capital, ownership share, voting rights, responsibilities, authority limits, and exit terms.</span><span class="tamil">மூலதனம், உரிமைப் பங்கு, வாக்களிப்பு உரிமைகள், பொறுப்புகள், அதிகார வரம்புகள் மற்றும் வெளியேறும் நிபந்தனைகள்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Roles and reporting guide</strong><span>Responsibilities, reporting contacts, approval requirements, and weekly reporting format.</span><span class="tamil">பொறுப்புகள், அறிக்கை தொடர்புகள், அனுமதி தேவைகள் மற்றும் வாராந்திர அறிக்கை வடிவம்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Capital and payment record</strong><span>Contribution amount, payment date, receipt/reference, outstanding balance, and reconciliation contact.</span><span class="tamil">பங்களிப்பு தொகை, செலுத்திய தேதி, ரசீது/குறிப்பு, நிலுவைத் தொகை மற்றும் கணக்கு சரிபார்ப்பு தொடர்பு.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Operating procedures</strong><span>Sales, purchasing, stock handling, stone verification, invoicing, courier, and recordkeeping processes.</span><span class="tamil">விற்பனை, கொள்முதல், இருப்புப் பராமரிப்பு, கல் சரிபார்ப்பு, விலைப்பட்டியல், தபால் சேவை மற்றும் பதிவு பராமரிப்பு முறைகள்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Meeting and decision procedure</strong><span>Meeting schedule, agenda format, voting process, minutes, and approval records.</span><span class="tamil">கூட்ட அட்டவணை, நிகழ்ச்சி நிரல் வடிவம், வாக்களிப்பு முறை, குறிப்புகள் மற்றும் அனுமதி பதிவுகள்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Confidentiality and information handling</strong><span>Customer, supplier, pricing, catalog, password, and inventory information rules.</span><span class="tamil">வாடிக்கையாளர், சப்ளையர், விலை, பட்டியல், கடவுச்சொல் மற்றும் இருப்புத் தகவல் விதிகள்.</span></div>
+        </label>
+        <label class="handbook-item">
+          <input type="checkbox">
+          <div><strong>Compliance and risk guide</strong><span>Permits, tax/invoice documents, lab certificates, secure custody, courier insurance, and escalation contacts.</span><span class="tamil">அனுமதிகள், வரி/விலைப்பட்டியல் ஆவணங்கள், ஆய்வகச் சான்றிதழ்கள், பாதுகாப்பான காப்பு, தபால் சேவை காப்பீடு மற்றும் மேலதிக தொடர்புகள்.</span></div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. SET YOUR START DATE HERE (YYYY-MM-DD)
+    const startDate = new Date("2026-12-29T00:00:00");
+    const durationDays = 80;
+    const endDate = new Date(startDate.getTime() + durationDays * 24 * 60 * 60 * 1000);
+
+    // 2. UPDATE EACH PARTNER'S NAME AND PAID AMOUNT (IN LKR)
+    const partners = [
+      { name: "AZEEZ", paid: 0, role: "Accounts & Capital Control", responsibilities: "Maintain the 90-day ledger, verify receipt screenshots, track day counts, reconcile bank transfers, and prepare monthly parity statements." },
+      { name: "ASHFAK", paid: 0, role: "Sales & Purchasing Executive (A)", responsibilities: "Client outreach, negotiations, closing sales, and coordinating repeat buyers/inquiries." },
+      { name: "ABDULLAH", paid: 0, role: "Sales & Purchasing Executive (B)", responsibilities: "Sourcing leads, supplier follow-ups, quote comparisons, and stock-in/out handoffs with Ashfak." },
+      { name: "RAMSAN", paid: 0, role: "Partnerships, Brand & Growth", responsibilities: "Weekly WhatsApp check-ins, catalogs/product visuals, digital listings, and meeting/voting coordination." },
+      { name: "A.RAHMAN", paid: 0, role: "Sourcing Verification & Risk Control", responsibilities: "Pre-purchase stone checks, gemologist/lab coordination, weight/clarity notes, and vault/storage custody rules." },
+      { name: "ARKAM", paid: 0, role: "Operations, Compliance & Logistics", responsibilities: "Export/local permits, tax/invoice paperwork, insured courier/hand-delivery handoffs, and inventory coding." }
+    ];
+
+    const goalPerPerson = 25000;
+    const totalGoal = 150000;
+
+    let totalPaid = 0;
+    const listEl = document.getElementById("partner-list");
+    const table = document.createElement("table");
+    table.className = "partner-table";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>Partner</th>
+          <th>Capital</th>
+          <th>Role</th>
+          <th>Responsibilities</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    `;
+    const tableBody = table.querySelector("tbody");
+    listEl.appendChild(table);
+
+    partners.forEach(p => {
+      totalPaid += p.paid;
+      const done = p.paid >= goalPerPerson;
+      const row = document.createElement("tr");
+      row.className = "partner" + (done ? " done" : "");
+      row.innerHTML = `
+        <td><strong>${p.name}</strong></td>
+        <td><span class="small">LKR ${p.paid.toLocaleString()} / 25,000</span></td>
+        <td><span class="partner-role">${p.role}</span></td>
+        <td><span class="partner-responsibilities">${p.responsibilities}</span></td>
+      `;
+      tableBody.appendChild(row);
+    });
+
+    const pct = Math.min(100, Math.round((totalPaid / totalGoal) * 100));
+    document.getElementById("total-raised").innerText = "LKR " + totalPaid.toLocaleString();
+    document.getElementById("progress-bar").style.width = pct + "%";
+    document.getElementById("percent-text").innerText = pct + "% Complete";
+    document.getElementById("deadline-text").innerText = "Deadline: " + endDate.toDateString();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = endDate.getTime() - now;
+      const elapsed = Math.max(0, Math.min(1, (now - startDate.getTime()) / (endDate.getTime() - startDate.getTime())));
+      document.getElementById("timeline-progress").style.width = `${elapsed * 80}%`;
+      const milestoneDays = [1, 20, 40, 60, 80];
+      const elapsedDays = Math.floor(elapsed * durationDays);
+      document.querySelectorAll(".milestone").forEach((milestone, index) => {
+        milestone.classList.toggle("complete", elapsedDays >= milestoneDays[index]);
+        milestone.classList.toggle("current", elapsedDays >= milestoneDays[index] && (index === 4 || elapsedDays < milestoneDays[index + 1]));
+      });
+      if (diff <= 0) {
+        document.getElementById("countdown").innerText = "TIME'S UP!";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById("countdown").innerText = `${d}d ${h}h ${m}m ${s}s`;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

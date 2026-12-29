@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#fee2e2"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="1" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="430" r="330" fill="#ffffff" opacity="0.55"/>
+  <g stroke="#94a3b8" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.45">
+    <path d="M220 680 Q800 120 1380 680"/>
+    <path d="M320 710 Q800 260 1280 710"/>
+  </g>
+  <g transform="translate(250 205)">
+    <g fill="#d97757">
+      <circle cx="90" cy="90" r="48"/><circle cx="270" cy="90" r="48"/>
+      <circle cx="450" cy="90" r="48"/>
+    </g>
+    <g fill="url(#suit)">
+      <path d="M20 170 Q90 120 160 170 L210 430 L0 430 Z"/>
+      <path d="M200 170 Q270 120 340 170 L390 430 L180 430 Z"/>
+      <path d="M380 170 Q450 120 520 170 L570 430 L360 430 Z"/>
+    </g>
+  </g>
+  <g transform="translate(660 205)">
+    <g fill="#b45309">
+      <circle cx="90" cy="90" r="48"/><circle cx="270" cy="90" r="48"/>
+      <circle cx="450" cy="90" r="48"/>
+    </g>
+    <g fill="url(#suit)">
+      <path d="M20 170 Q90 120 160 170 L210 430 L0 430 Z"/>
+      <path d="M200 170 Q270 120 340 170 L390 430 L180 430 Z"/>
+      <path d="M380 170 Q450 120 520 170 L570 430 L360 430 Z"/>
+    </g>
+  </g>
+  <g transform="translate(570 390)">
+    <path d="M120 90 Q190 40 260 90 L230 160 L150 160 Z" fill="#dc143c"/>
+    <path d="M290 90 Q360 40 430 90 L400 160 L320 160 Z" fill="#dc143c"/>
+    <path d="M235 105 Q275 75 315 105 L300 145 L250 145 Z" fill="#f97316"/>
+  </g>
+  <text x="800" y="820" text-anchor="middle" fill="#9f1239" font-family="system-ui, sans-serif" font-size="44" font-weight="700">TRUST GEMS PARTNERSHIP</text>
+</svg>

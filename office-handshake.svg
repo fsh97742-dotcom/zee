@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="office" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3c7a5"/>
+      <stop offset="1" stop-color="#b86f45"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a16207"/>
+      <stop offset="1" stop-color="#713f12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#office)"/>
+  <rect x="80" y="90" width="1440" height="420" rx="24" fill="#ffffff" opacity="0.72"/>
+  <g opacity="0.55" fill="#94a3b8">
+    <rect x="180" y="155" width="330" height="210" rx="12"/>
+    <rect x="1090" y="155" width="330" height="210" rx="12"/>
+  </g>
+  <g opacity="0.8" stroke="#475569" stroke-width="18" fill="none">
+    <path d="M230 315V170 M230 170H455 M455 170V315"/>
+    <path d="M1145 315V170 M1145 170H1370 M1370 170V315"/>
+  </g>
+  <rect x="0" y="610" width="1600" height="290" fill="url(#desk)"/>
+  <g>
+    <path d="M0 610 L560 610 L760 790 L410 790 Z" fill="#1e293b"/>
+    <path d="M1600 610 L1040 610 L840 790 L1190 790 Z" fill="#dc143c"/>
+    <path d="M620 610 Q720 570 800 610 Q880 570 980 610 L880 790 L720 790 Z" fill="url(#skin)"/>
+    <path d="M690 620 Q745 585 800 620 Q855 585 910 620" fill="none" stroke="#7c4a32" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <g opacity="0.22" fill="#ffffff">
+    <circle cx="200" cy="720" r="75"/><circle cx="1400" cy="720" r="75"/>
+  </g>
+</svg>
